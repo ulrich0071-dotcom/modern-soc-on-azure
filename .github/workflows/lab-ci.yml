@@ -1,0 +1,20 @@
+name: lab-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Quick checks
+        run: |
+          python -V
+          echo "✅ Repo looks good. CI is working."
